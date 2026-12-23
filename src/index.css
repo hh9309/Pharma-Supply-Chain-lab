@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-bg: #f6f9f8;
+  --c-ink: #14313a;
+  --c-muted: #5b747d;
+  --c-line: #e3edea;
+  --c-teal: #2e9b87;
+  --c-sea: #3b82b8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, sans-serif;
+  background: var(--c-bg);
+  color: var(--c-ink);
+}
+
+/* 细滚动条，保持淡雅 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfe0db;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b3d2c9;
+}
+
+@layer components {
+  .card {
+    @apply bg-white/90 border border-[#e5eeeb] rounded-2xl shadow-card;
+  }
+  .card-soft {
+    @apply bg-white/75 border border-[#e8f0ed] rounded-xl;
+  }
+  .slice-label {
+    @apply inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase text-teal-700 bg-teal-50 border border-teal-100 px-2.5 py-1 rounded-full;
+  }
+  .kpi-num {
+    @apply font-mono text-2xl font-semibold tracking-tight tabular-nums;
+  }
+  .mini-title {
+    @apply text-[13px] font-semibold text-ink;
+  }
+  .muted {
+    @apply text-slate-500;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600;
+  }
+  .tab-btn {
+    @apply px-3 py-1.5 text-xs font-medium rounded-lg transition-colors;
+  }
+  .tab-btn-active {
+    @apply bg-teal-600 text-white shadow-sm;
+  }
+  .tab-btn-idle {
+    @apply text-slate-500 hover:text-teal-700 hover:bg-teal-50;
+  }
+}
+
+/* 自定义滑块 */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: #d9ebe5;
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #2e9b87;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(20, 49, 58, 0.25);
+  cursor: pointer;
+}
+input[type='range']::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #2e9b87;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(20, 49, 58, 0.25);
+  cursor: pointer;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.35s ease-out both;
+}
